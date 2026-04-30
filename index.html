@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile :)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #FFFFFF;
+            font-family: 'Press Start 2P', cursive;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            padding: 20px;
+        }
+
+        .flower-group {
+            position: relative;
+            width: 300px;
+            height: 450px;
+        }
+
+        .sunflower {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+        }
+
+        /* Outer layer petals - larger */
+        .petal {
+            position: absolute;
+            width: 45px;
+            height: 85px;
+            background: linear-gradient(to bottom, #FFD700 0%, #FFA500 100%);
+            border-radius: 50% 50% 50% 0%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg) translateY(-65px); }
+        .petal:nth-child(2) { transform: translate(-50%, -50%) rotate(30deg) translateY(-65px); }
+        .petal:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg) translateY(-65px); }
+        .petal:nth-child(4) { transform: translate(-50%, -50%) rotate(90deg) translateY(-65px); }
+        .petal:nth-child(5) { transform: translate(-50%, -50%) rotate(120deg) translateY(-65px); }
+        .petal:nth-child(6) { transform: translate(-50%, -50%) rotate(150deg) translateY(-65px); }
+        .petal:nth-child(7) { transform: translate(-50%, -50%) rotate(180deg) translateY(-65px); }
+        .petal:nth-child(8) { transform: translate(-50%, -50%) rotate(210deg) translateY(-65px); }
+        .petal:nth-child(9) { transform: translate(-50%, -50%) rotate(240deg) translateY(-65px); }
+        .petal:nth-child(10) { transform: translate(-50%, -50%) rotate(270deg) translateY(-65px); }
+        .petal:nth-child(11) { transform: translate(-50%, -50%) rotate(300deg) translateY(-65px); }
+        .petal:nth-child(12) { transform: translate(-50%, -50%) rotate(330deg) translateY(-65px); }
+
+        /* Inner layer petals - smaller, offset */
+        .petal-inner {
+            position: absolute;
+            width: 40px;
+            height: 75px;
+            background: linear-gradient(to bottom, #FFED4E 0%, #FFD700 100%);
+            border-radius: 50% 50% 50% 0%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+        }
+
+        .petal-inner:nth-child(1) { transform: translate(-50%, -50%) rotate(15deg) translateY(-55px); }
+        .petal-inner:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg) translateY(-55px); }
+        .petal-inner:nth-child(3) { transform: translate(-50%, -50%) rotate(75deg) translateY(-55px); }
+        .petal-inner:nth-child(4) { transform: translate(-50%, -50%) rotate(105deg) translateY(-55px); }
+        .petal-inner:nth-child(5) { transform: translate(-50%, -50%) rotate(135deg) translateY(-55px); }
+        .petal-inner:nth-child(6) { transform: translate(-50%, -50%) rotate(165deg) translateY(-55px); }
+        .petal-inner:nth-child(7) { transform: translate(-50%, -50%) rotate(195deg) translateY(-55px); }
+        .petal-inner:nth-child(8) { transform: translate(-50%, -50%) rotate(225deg) translateY(-55px); }
+        .petal-inner:nth-child(9) { transform: translate(-50%, -50%) rotate(255deg) translateY(-55px); }
+        .petal-inner:nth-child(10) { transform: translate(-50%, -50%) rotate(285deg) translateY(-55px); }
+        .petal-inner:nth-child(11) { transform: translate(-50%, -50%) rotate(315deg) translateY(-55px); }
+        .petal-inner:nth-child(12) { transform: translate(-50%, -50%) rotate(345deg) translateY(-55px); }
+
+        /* Center - darker and textured */
+        .center {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle, #6B4423 0%, #3D2817 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Base leaves */
+        .leaf-left {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: linear-gradient(135deg, #7BC74F 0%, #5a9640 100%);
+            border-radius: 50% 0% 50% 0%;
+            top: 240px;
+            left: 30%;
+            transform: rotate(-45deg);
+            box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .leaf-right {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: linear-gradient(135deg, #7BC74F 0%, #5a9640 100%);
+            border-radius: 0% 50% 0% 50%;
+            top: 240px;
+            right: 30%;
+            transform: rotate(45deg);
+            box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Branch/Stem */
+        .branch {
+            position: absolute;
+            width: 8px;
+            height: 120px;
+            background: #8B6F47;
+            top: 240px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        /* Text with Typing Animation */
+        .text {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FF8C00;
+            text-align: center;
+            letter-spacing: 3px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 4px solid #FF8C00;
+            animation: typing 2s steps(8, end) forwards, blink 0.7s infinite;
+            min-width: 0;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 310px;
+            }
+        }
+
+        @keyframes blink {
+            0%, 49% {
+                border-right-color: #FF8C00;
+            }
+            50%, 100% {
+                border-right-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flower-group">
+            <div class="sunflower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="petal-inner"></div>
+                <div class="center"></div>
+            </div>
+            <div class="leaf-left"></div>
+            <div class="leaf-right"></div>
+            <div class="branch"></div>
+        </div>
+        <div class="text">Smile :)</div>
+    </div>
+</body>
+</html>
